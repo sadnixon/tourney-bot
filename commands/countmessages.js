@@ -12,8 +12,8 @@ async function execute(interaction, user) {
     "727261182448107550"
   );
 
-  const startTime = new Date(Date.UTC(2026, 4, 30, 0));
-  const endTime = new Date(Date.UTC(2026, 5, 16, 0));
+  const startTime = new Date(Date.UTC(2026, 9, 4, 0));
+  const endTime = new Date(Date.UTC(2026, 9, 20, 0));
 
   const authorDict = {};
 
