@@ -151,8 +151,8 @@ async function execute(interaction, user) {
                     })`
                 )
                 .join("\n") +
-              `\nT13: ${playerInfo[1][0]} - ${playerInfo[1][7]} pts (${playerInfo[1][2]}/${playerInfo[1][1]})`
-            : `**Rookie Tourney**\n\nT13: ${playerInfo[1][0]} - ${playerInfo[1][7]} pts (${playerInfo[1][2]}/${playerInfo[1][1]})`
+              `\nT14: ${playerInfo[1][0]} - ${playerInfo[1][7]} pts (${playerInfo[1][2]}/${playerInfo[1][1]})`
+            : `**Rookie Tourney**\n\nT14: ${playerInfo[1][0]} - ${playerInfo[1][7]} pts (${playerInfo[1][2]}/${playerInfo[1][1]})`
           : `**Overall Points:** ${playerInfo[2][3]}\n**Overall Adjusted Points:** ${
               playerInfo[2][4]
             }\n**Overall Record:** ${playerInfo[2][2]}/${
