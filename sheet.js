@@ -60,10 +60,22 @@ async function nameSheetLoader() {
   await names_dictionary.clear();
 
   for (let i = 2; i < namerows.length + 2; i++) {
+    console.log(names.getCellByA1(`${j}${i}`).value.toString().toLowerCase());
     for (const j of namecolumns) {
       if (names.getCellByA1(`${j}${i}`).value === null) {
         break;
       }
+      console.log({
+          global: names.getCellByA1(`A${i}`).value.toString(),
+          current: names.getCellByA1(`S${i}`).value
+            ? names.getCellByA1(`S${i}`).value.toString()
+            : null,
+          index: i - 1,
+          discord: names.getCellByA1(`AB${i}`).value
+            ? names.getCellByA1(`AB${i}`).value.toString()
+            : null,
+          new: names.getCellByA1(`AC${i}`).value === "NEW",
+        });
       await names_dictionary.set(
         names.getCellByA1(`${j}${i}`).value.toString().toLowerCase(),
         {
@@ -393,15 +405,6 @@ async function getSchedule() {
       number: idx + 1,
       date,
       games: _.range(0, dayGames[idx]).map((row) => {
-        console.log(
-          `E${
-            dayGames.slice(0, idx).reduce((a, b) => a + b, 0) +
-            dayTriples.slice(0, idx).reduce((a, b) => a + b, 0) * 2 +
-            row +
-            skips +
-            4
-          }`,
-        );
         cellTime =
           sheet.getCellByA1(
             `E${
