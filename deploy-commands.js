@@ -1,18 +1,16 @@
-'use strict';
+"use strict";
 
-const fs = require('node:fs');
-const path = require('node:path');
+const fs = require("node:fs");
+const path = require("node:path");
 
-const {
-  REST,
-  Routes,
-} = require('discord.js');
+const { REST, Routes } = require("discord.js");
 
 const {
   DISCORD_TOKEN,
   CLIENT_ID,
   GUILD_ID,
-} = require('./env');
+  DEPLOY_GUILD_ID,
+} = require("./env");
 
 // -----------------------------------------------------------------------------
 // Load commands
@@ -20,28 +18,24 @@ const {
 
 const commands = [];
 
-const commandsPath = path.join(__dirname, 'commands');
+const commandsPath = path.join(__dirname, "commands");
 
 const commandFiles = fs
   .readdirSync(commandsPath)
-  .filter((file) => file.endsWith('.js'));
+  .filter((file) => file.endsWith(".js"));
 
 for (const file of commandFiles) {
   const filePath = path.join(commandsPath, file);
   const command = require(filePath);
 
-  if (!command.data || typeof command.data.toJSON !== 'function') {
-    console.warn(
-      `Skipping invalid command file: ${file}`
-    );
+  if (!command.data || typeof command.data.toJSON !== "function") {
+    console.warn(`Skipping invalid command file: ${file}`);
     continue;
   }
 
   commands.push(command.data.toJSON());
 
-  console.log(
-    `Loaded command: /${command.data.name}`
-  );
+  console.log(`Loaded command: /${command.data.name}`);
 }
 
 // -----------------------------------------------------------------------------
@@ -49,13 +43,13 @@ for (const file of commandFiles) {
 // -----------------------------------------------------------------------------
 
 const rest = new REST({
-  version: '10',
+  version: "10",
 }).setToken(DISCORD_TOKEN);
 
 async function deployCommands() {
   try {
     console.log(
-      `Started refreshing ${commands.length} application (/) commands.`
+      `Started refreshing ${commands.length} application (/) commands.`,
     );
 
     // -------------------------------------------------------------------------
@@ -65,20 +59,21 @@ async function deployCommands() {
     // Guild commands update immediately.
     // -------------------------------------------------------------------------
 
-    if (GUILD_ID) {
-      await rest.put(
-        Routes.applicationGuildCommands(
-          CLIENT_ID,
-          GUILD_ID
-        ),
-        {
-          body: commands,
-        }
-      );
+    if (DEPLOY_GUILD_ID) {
+      // Clear global commands
+      await rest.put(Routes.applicationCommands(CLIENT_ID), {
+        body: [],
+      });
+
+      // Deploy guild commands
+      await rest.put(Routes.applicationGuildCommands(CLIENT_ID, GUILD_ID), {
+        body: commands,
+      });
 
       console.log(
-        `Successfully registered ${commands.length} guild command(s).`
+        `Successfully registered ${commands.length} guild command(s).`,
       );
+      console.log("Cleared global commands.");
 
       return;
     }
@@ -89,19 +84,28 @@ async function deployCommands() {
     // Without GUILD_ID, deploy globally.
     // Global commands may take some time to propagate.
     // -------------------------------------------------------------------------
-
+    // Clear guild commands
     await rest.put(
-      Routes.applicationCommands(CLIENT_ID),
+      Routes.applicationGuildCommands(
+        CLIENT_ID,
+        GUILD_ID
+      ),
       {
-        body: commands,
+        body: [],
       }
     );
 
+    // Deploy global commands
+    await rest.put(Routes.applicationCommands(CLIENT_ID), {
+      body: commands,
+    });
+
     console.log(
-      `Successfully registered ${commands.length} global command(s).`
+      `Successfully registered ${commands.length} global command(s).`,
     );
+    console.log("Cleared guild commands.");
   } catch (error) {
-    console.error('Failed to deploy commands:', error);
+    console.error("Failed to deploy commands:", error);
     process.exitCode = 1;
   }
 }

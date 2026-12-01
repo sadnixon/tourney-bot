@@ -44,26 +44,26 @@ async function loadSheet() {
   updateTime = new Date(new Date().getTime());
   await doc.loadInfo();
   await doc.sheetsByTitle["Short Scoreboard + Player List"].loadCells("B3:H17"); //The borders of the Leaderboard on main sheet
-  await doc.sheetsByTitle["Main Scoreboard"].loadCells("B2:AG50"); //The relevant portion of the Main Scoreboard, including the leaderboard
-  await doc.sheetsByTitle["Personal Scores + Stats"].loadCells("A1:J66"); //The borders of the Personal Scores Block
+  await doc.sheetsByTitle["Main Scoreboard"].loadCells("B2:AG62"); //The relevant portion of the Main Scoreboard, including the leaderboard
+  await doc.sheetsByTitle["Personal Scores + Stats"].loadCells("A1:J76"); //The borders of the Personal Scores Block
   await doc.sheetsByTitle["Fantasy"].loadCells("D60:H108"); //The lefthand portion of the Fantasy League
   await moddoc.loadInfo();
   await moddoc.sheetsByTitle["Guesses"].loadCells("A1:G2000");
   await moddoc.sheetsByTitle["Personal Scores"].loadCells("A1:C200");
-  await moddoc.sheetsByTitle["Guesses Per Game"].loadCells("A1:H52");
+  await moddoc.sheetsByTitle["Guesses Per Game"].loadCells("A1:H60");
   await moddoc.sheetsByTitle["Awards"].loadCells("A1:E200");
   await moddoc.sheetsByTitle["Chat Counts"].loadCells("A1:E200");
   await globaldoc.loadInfo();
-  await globaldoc.sheetsByTitle["Personal Stats Overall"].loadCells("A2:EY230");
+  await globaldoc.sheetsByTitle["Personal Stats Overall"].loadCells("A2:FK243");
   //await globaldoc.sheetsByTitle["Names Correspondance"].loadCells("A1:S214");
 }
 
 async function nameSheetLoader() {
   await globaldoc.loadInfo();
-  await globaldoc.sheetsByTitle["Names Correspondance"].loadCells("A1:AA242");
+  await globaldoc.sheetsByTitle["Names Correspondance"].loadCells("A1:AC247");
   const names = globaldoc.sheetsByTitle["Names Correspondance"];
   const namerows = await names.getRows();
-  const namecolumns = ["T", "U", "V", "W", "X", "Y"];
+  const namecolumns = ["U", "V", "W", "X", "Y", "Z", "AA"];
 
   await ids_dictionary.clear();
   await names_dictionary.clear();
@@ -77,25 +77,25 @@ async function nameSheetLoader() {
         names.getCellByA1(`${j}${i}`).value.toString().toLowerCase(),
         {
           global: names.getCellByA1(`A${i}`).value.toString(),
-          current: names.getCellByA1(`R${i}`).value
-            ? names.getCellByA1(`R${i}`).value.toString()
+          current: names.getCellByA1(`S${i}`).value
+            ? names.getCellByA1(`S${i}`).value.toString()
             : null,
           index: i - 1,
-          discord: names.getCellByA1(`Z${i}`).value
-            ? names.getCellByA1(`Z${i}`).value.toString()
+          discord: names.getCellByA1(`AB${i}`).value
+            ? names.getCellByA1(`AB${i}`).value.toString()
             : null,
-          new: names.getCellByA1(`AA${i}`).value === "NEW",
+          new: names.getCellByA1(`AC${i}`).value === "NEW",
         },
       );
     }
-    if (names.getCellByA1(`Z${i}`).value !== null) {
-      await ids_dictionary.set(names.getCellByA1(`Z${i}`).value.toString(), {
+    if (names.getCellByA1(`AB${i}`).value !== null) {
+      await ids_dictionary.set(names.getCellByA1(`AB${i}`).value.toString(), {
         global: names.getCellByA1(`A${i}`).value.toString(),
-        current: names.getCellByA1(`R${i}`).value
-          ? names.getCellByA1(`R${i}`).value.toString()
+        current: names.getCellByA1(`S${i}`).value
+          ? names.getCellByA1(`S${i}`).value.toString()
           : null,
         index: i - 1,
-        new: names.getCellByA1(`AA${i}`).value === "NEW",
+        new: names.getCellByA1(`AC${i}`).value === "NEW",
       });
     }
   }
@@ -103,7 +103,7 @@ async function nameSheetLoader() {
 
 async function gamesDictLoader() {
   await globaldoc.loadInfo();
-  await globaldoc.sheetsByTitle["Roles/Teams 6p"].loadCells("A3:P528");
+  await globaldoc.sheetsByTitle["Roles/Teams 6p"].loadCells("A3:P575");
   let resultsRoles = globaldoc.sheetsByTitle["Roles/Teams 6p"];
   let playerDict = {};
   let gameDict = {};
@@ -145,7 +145,7 @@ async function gamesDictLoader() {
   let player = "";
   let game_key = "";
 
-  for (let i = 3; i < 529; i++) {
+  for (let i = 3; i < 576; i++) {
     if (resultsRoles.getCellByA1(`A${i}`).value !== null) {
       tourney++;
     }
@@ -190,10 +190,10 @@ async function gamesDictLoader() {
     await games_dictionary.set(player, playerDict[player]);
   }
 
-  await globaldoc.sheetsByTitle["Opps Instances"].loadCells("A1:HV230");
-  await globaldoc.sheetsByTitle["Opps Wins"].loadCells("A1:HV230");
-  await globaldoc.sheetsByTitle["Teammates Instances"].loadCells("A1:HV230");
-  await globaldoc.sheetsByTitle["Teammates Wins"].loadCells("A1:HV230");
+  await globaldoc.sheetsByTitle["Opps Instances"].loadCells("A1:IM247");
+  await globaldoc.sheetsByTitle["Opps Wins"].loadCells("A1:IM247");
+  await globaldoc.sheetsByTitle["Teammates Instances"].loadCells("A1:IM247");
+  await globaldoc.sheetsByTitle["Teammates Wins"].loadCells("A1:IM247");
 
   let opp_games = globaldoc.sheetsByTitle["Opps Instances"];
   let opp_wins = globaldoc.sheetsByTitle["Opps Wins"];
@@ -208,12 +208,12 @@ async function gamesDictLoader() {
   let i_player;
   let j_player;
 
-  for (let i = 1; i < 230; i++) {
+  for (let i = 1; i < 247; i++) {
     i_player = opp_games.getCell(i, 0).value;
     if (i === 1) {
       matchupDict[i_player] = {};
     }
-    for (let j = i + 1; j < 230; j++) {
+    for (let j = i + 1; j < 247; j++) {
       console.log(`${i} ${j}`);
       j_player = opp_games.getCell(0, j).value;
       if (i === 1) {
@@ -340,7 +340,7 @@ async function getBestGuess(game) {
     }
   }
   let sheetIdx = 0;
-  for (let i = 2; i < 50; i++) {
+  for (let i = 2; i < 61; i++) {
     if (parseFloat(sheet2.getCellByA1(`A${i}`).value) === game) {
       sheetIdx = i;
       break;
@@ -359,8 +359,8 @@ async function getBestGuess(game) {
 async function getSchedule() {
   const sheet = doc.sheetsByTitle["Main Scoreboard"];
   //await sheet.loadCells("A1:S23");
-  const dayGames = [3, 6, 6, 3, 3, 3, 3, 3, 6, 6];
-  let dayDoubles = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  const dayGames = [4, 6, 6, 4, 4, 4, 4, 5, 6, 6];
+  let dayTriples = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   //const dayNames = _.range(0, dayGames.length).map(
   //  (num) =>
   //    sheet.getCellByA1(
@@ -406,7 +406,7 @@ async function getSchedule() {
           sheet.getCellByA1(
             `E${
               dayGames.slice(0, idx).reduce((a, b) => a + b, 0) +
-              dayDoubles.slice(0, idx).reduce((a, b) => a + b, 0) * 1 +
+              dayTriples.slice(0, idx).reduce((a, b) => a + b, 0) * 2 +
               row +
               skips +
               4
@@ -419,7 +419,7 @@ async function getSchedule() {
             sheet.getCellByA1(
               `D${
                 dayGames.slice(0, idx).reduce((a, b) => a + b, 0) +
-                dayDoubles.slice(0, idx).reduce((a, b) => a + b, 0) * 1 +
+                dayTriples.slice(0, idx).reduce((a, b) => a + b, 0) * 2 +
                 row +
                 skips +
                 4
@@ -429,7 +429,7 @@ async function getSchedule() {
         const gameNumber = sheet.getCellByA1(
           `C${
             dayGames.slice(0, idx).reduce((a, b) => a + b, 0) +
-            dayDoubles.slice(0, idx).reduce((a, b) => a + b, 0) * 1 +
+            dayTriples.slice(0, idx).reduce((a, b) => a + b, 0) * 2 +
             row +
             skips +
             4
@@ -442,7 +442,7 @@ async function getSchedule() {
           ].includes(gameType)
         ) {
           skips = skips + 1;
-          dayDoubles[idx] = dayDoubles[idx] + 1;
+          dayTriples[idx] = dayTriples[idx] + 1;
         }
         if (row === dayGames[idx] - 1) {
           skips = 0;
@@ -480,7 +480,7 @@ async function getGames() {
     C: "Custom",
   };
   //const gameNumber = await getGameNumber();
-  return _.range(0, 47) //Has to be one more than the number of rows in Inporter
+  return _.range(0, 59) //Has to be one more than the number of rows in Inporter
     .map((row) => {
       if (sheet.getCellByA1(`C${row + 4}`).value === null) return null;
       const played =
@@ -555,7 +555,7 @@ async function getPlayers() {
   const sheet = doc.sheetsByTitle["Personal Scores + Stats"];
   const players = [];
   let teamName = "";
-  for (let i = 0; i < 10 * 6 + 1; i++) {
+  for (let i = 0; i < 12 * 6; i++) {
     teamName = sheet.getCell(i + 4, 1).value || teamName;
     players.push({
       name: sheet.getCell(i + 4, 2).value,
@@ -564,6 +564,7 @@ async function getPlayers() {
       gamesWon: sheet.getCell(i + 4, 4).value,
       winrate: sheet.getCell(i + 4, 5).value,
       personalScore: sheet.getCell(i + 4, 9).value,
+      darkHorse: sheet.getCell(i + 4, 10).value,
     });
   }
   return players;
@@ -581,7 +582,7 @@ async function getGlobalPlayer2(player) {
   let pastInfo = [];
   let teamName = "";
   if (currentName) {
-    for (let k = 0; k < 10 * 6 + 1; k++) {
+    for (let k = 0; k < 12 * 6; k++) {
       // It has to be the number of players in each team times six
       teamName = currentsheet.getCell(k + 4, 1).value || teamName;
       if (currentsheet.getCell(k + 4, 2).value === currentName) {
@@ -597,7 +598,7 @@ async function getGlobalPlayer2(player) {
   }
   if (!player.new) {
     pastInfo.push(
-      ..._.range(0, 155 + GlobalSheetUpdated * 6).map(
+      ..._.range(0, 167 + GlobalSheetUpdated * 6).map(
         (entry) => sheet.getCell(globalIndex + 1, entry).value,
       ), // Has to be the number of columns in the Global Sheet
     );
@@ -649,14 +650,14 @@ async function getPlayerGames(player) {
     Moregano: { Role: "Mg", Team: "R" },
     Melron: { Role: "Mn", Team: "R" },
   };
-  let tourney = 13;
+  let tourney = 14;
   let game = 0;
   let mode = "";
   let role = "";
   let team = "";
   let game_key = "";
 
-  for (let i = 4; i < 51; i++) {
+  for (let i = 4; i < 63; i++) {
     if (!["Spies", "Resistance"].includes(sheet.getCellByA1(`Y${i}`).value)) {
       break;
     }

@@ -11,23 +11,27 @@ async function execute(interaction, user) {
     console.error(err);
 
     return interaction.reply({
-      embeds: [errorMessage(
-        "😔 There was an error making your request. Please try again in a bit."
-      )],
+      embeds: [
+        errorMessage(
+          "😔 There was an error making your request. Please try again in a bit.",
+        ),
+      ],
       ephemeral: true,
     });
   }
 
-  const winrate = interaction.options.getBoolean("winrate") ?? false;
+  const mode = interaction.options.getString("mode") ?? false;
 
-  if (!winrate) {
+  const winrate = mode === "winrate";
+  const darkHorse = mode === "darkhorse";
+
+  if (!winrate && !darkHorse) {
     players = players.filter(
-      (p) => p.name && p.gamesPlayed > 0 && p.personalScore > 0
+      (p) => p.name && p.gamesPlayed > 0 && p.personalScore > 0,
     );
 
     players.sort(
-      (a, b) =>
-        b.personalScore - a.personalScore || b.winrate - a.winrate
+      (a, b) => b.personalScore - a.personalScore || b.winrate - a.winrate,
     );
 
     const ranks = rank(players, "personalScore", "winrate");
@@ -40,10 +44,10 @@ async function execute(interaction, user) {
               .slice(0, ranks.length)
               .map(
                 (p, i) =>
-                  `${ranks[i]}. ${p.teamName} - ${p.name} - ${p.personalScore} points`
+                  `${ranks[i]}\\. ${p.teamName} - ${p.name} - ${p.personalScore} points`,
               )
               .join("\n")
-          : "This list will populate once games have been played."
+          : "This list will populate once games have been played.",
       )
       .setFooter({
         text: `Use /mvp winrate:true to view the MVP running by winrate.\nUpdated ${user.updateTime}`,
@@ -52,33 +56,63 @@ async function execute(interaction, user) {
     return interaction.reply({
       embeds: [embed],
     });
+  } else if (!darkHorse) {
+    players = players.filter(
+      (p) => p.name && p.gamesPlayed > 0 && p.winrate > 0,
+    );
+
+    players.sort(
+      (a, b) => b.winrate - a.winrate || b.personalScore - a.personalScore,
+    );
+
+    const ranks = rank(players, "winrate", "personalScore");
+
+    const embed = new EmbedBuilder()
+      .setTitle("MVP Running (Winrate)")
+      .setDescription(
+        players.length > 0
+          ? players
+              .slice(0, ranks.length)
+              .map(
+                (p, i) =>
+                  `${ranks[i]}\\. ${p.teamName} - ${p.name} - ${(
+                    p.winrate * 100
+                  ).toFixed(1)}% (${p.gamesWon}/${p.gamesPlayed})`,
+              )
+              .join("\n")
+          : "This list will populate once games have been played.",
+      )
+      .setFooter({
+        text: `Use /mvp to view the MVP running by points.\nUpdated ${user.updateTime}`,
+      });
+
+    return interaction.reply({
+      embeds: [embed],
+    });
   }
 
   players = players.filter(
-    (p) => p.name && p.gamesPlayed > 0 && p.winrate > 0
+    (p) => p.name && p.gamesPlayed > 0 && personalScore > 0,
   );
 
   players.sort(
-    (a, b) =>
-      b.winrate - a.winrate || b.personalScore - a.personalScore
+    (a, b) => b.darkHorse - a.darkHorse || b.personalScore - a.personalScore,
   );
 
   const ranks = rank(players, "winrate", "personalScore");
 
   const embed = new EmbedBuilder()
-    .setTitle("MVP Running (Winrate)")
+    .setTitle("Dark Horse Running")
     .setDescription(
       players.length > 0
         ? players
             .slice(0, ranks.length)
             .map(
               (p, i) =>
-                `${ranks[i]}. ${p.teamName} - ${p.name} - ${(
-                  p.winrate * 100
-                ).toFixed(1)}% (${p.gamesWon}/${p.gamesPlayed})`
+                `${ranks[i]}\\. ${p.teamName} - ${p.name} - ${p.personalScore} points`,
             )
             .join("\n")
-        : "This list will populate once games have been played."
+        : "This list will populate once games have been played.",
     )
     .setFooter({
       text: `Use /mvp to view the MVP running by points.\nUpdated ${user.updateTime}`,
@@ -93,11 +127,15 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("mvp")
     .setDescription("View the current MVP running.")
-    .addBooleanOption((option) =>
+    .addStringOption((option) =>
       option
-        .setName("winrate")
-        .setDescription("Rank MVP candidates by winrate instead of points.")
+        .setName("mode")
+        .setDescription("Select leaderboard mode")
         .setRequired(false)
+        .addChoices(
+          { name: "Winrate", value: "winrate" },
+          { name: "Dark Horse", value: "darkhorse" },
+        ),
     ),
 
   execute,

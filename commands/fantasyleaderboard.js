@@ -45,9 +45,9 @@ async function execute(interaction, user) {
               .map(
                 ppg
                   ? (entry, i) =>
-                      `${ranks[i]}. <@${entry.name}>'s ${entry.team}: ${entry.pointsPerGame}`
+                      `${ranks[i]}\\. <@${entry.name}>'s ${entry.team}: ${entry.pointsPerGame}`
                   : (entry, i) =>
-                      `${ranks[i]}. <@${entry.name}>'s ${entry.team}: ${entry.score}`,
+                      `${ranks[i]}\\. <@${entry.name}>'s ${entry.team}: ${entry.score}`,
               )
               .join("\n")
           : "This list will populate once games have been played.",
@@ -65,9 +65,9 @@ async function execute(interaction, user) {
     console.error(err);
 
     await interaction.reply({
-      content: errorMessage(
+      embeds: [errorMessage(
         "😔 There was an error making your request. Please try again in a bit.",
-      ),
+      )],
       ephemeral: true,
     });
   }

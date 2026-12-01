@@ -8,8 +8,8 @@ async function execute(interaction) {
   try {
     let game;
 
-    if (["A", "B", "a", "b"].includes(gameNumber.slice(-1))) {
-      const subIndicatorList = ["a", "b"];
+    if (["A", "B", "C", "a", "b", "c"].includes(gameNumber.slice(-1))) {
+      const subIndicatorList = ["a", "b", "c"];
 
       game =
         parseInt(gameNumber.slice(0, -1)) +

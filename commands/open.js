@@ -62,7 +62,7 @@ async function execute(interaction, user) {
     await guess_information.set("finalGame", [gameNumber - 1, gameNumber]);
 
     await guess_information.set("guessOptions", [players, finalPlayers]);
-  } else if (gameType === "a" || gameType === "b") {
+  } else if (gameType === "a" || gameType === "b" || gameType === "c") {
     await guess_information.set("finalGame", false);
     await guess_information.set("subGameIndicator", gameType);
     await guess_information.set("guessOptions", players);
@@ -98,6 +98,7 @@ module.exports = {
         .addChoices(
           { name: "A", value: "a" },
           { name: "B", value: "b" },
+          { name: "C", value: "c" },
           { name: "Final", value: "final" },
         ),
     ),

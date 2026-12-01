@@ -11,4 +11,5 @@ module.exports = {
   OWNER: "",
   GUILD_ID: "",
   CLIENT_ID: "",
+  DEPLOY_GUILD_ID: false,
 };

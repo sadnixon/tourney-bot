@@ -90,10 +90,12 @@ async function execute(interaction, user) {
       "T10",
       "T11",
       "T12",
+      "T13",
       "8p T1",
       "8p T2",
       "8p T3",
-      "T13",
+      "8p T4",
+      "T14",
     ];
 
     const wins = playerInfo[2][54] || 0;
@@ -137,15 +139,15 @@ async function execute(interaction, user) {
                 .map(
                   (entry) =>
                     `${tourneyNames[entry]}: ${
-                      playerInfo[2][64 + entry * 6 + (entry > 11) * 1]
+                      playerInfo[2][64 + entry * 6 + (entry > 12) * 1]
                     } - ${
-                      playerInfo[2][68 + entry * 6 + (entry > 11) * 1]
+                      playerInfo[2][68 + entry * 6 + (entry > 12) * 1]
                     } pts *${
-                      playerInfo[2][69 + entry * 6 + (entry > 11) * 1]
+                      playerInfo[2][69 + entry * 6 + (entry > 12) * 1]
                     } adj.* (${
-                      playerInfo[2][67 + entry * 6 + (entry > 11) * 1]
+                      playerInfo[2][67 + entry * 6 + (entry > 12) * 1]
                     }/${
-                      playerInfo[2][66 + entry * 6 + (entry > 11) * 1]
+                      playerInfo[2][66 + entry * 6 + (entry > 12) * 1]
                     })`
                 )
                 .join("\n") +
@@ -165,15 +167,15 @@ async function execute(interaction, user) {
               .map(
                 (entry) =>
                   `${tourneyNames[entry]}: ${
-                    playerInfo[2][64 + entry * 6 + (entry > 11) * 1]
+                    playerInfo[2][64 + entry * 6 + (entry > 12) * 1]
                   } - ${
-                    playerInfo[2][68 + entry * 6 + (entry > 11) * 1]
+                    playerInfo[2][68 + entry * 6 + (entry > 12) * 1]
                   } pts *${
-                    playerInfo[2][69 + entry * 6 + (entry > 11) * 1]
+                    playerInfo[2][69 + entry * 6 + (entry > 12) * 1]
                   } adj.* (${
-                    playerInfo[2][67 + entry * 6 + (entry > 11) * 1]
+                    playerInfo[2][67 + entry * 6 + (entry > 12) * 1]
                   }/${
-                    playerInfo[2][66 + entry * 6 + (entry > 11) * 1]
+                    playerInfo[2][66 + entry * 6 + (entry > 12) * 1]
                   })`
               )
               .join("\n")

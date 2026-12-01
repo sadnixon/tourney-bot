@@ -80,7 +80,7 @@ async function execute(interaction, user) {
     let guessedGame = currentGame.number;
 
     if (subGameIndicator) {
-      const subIndicatorList = ["a", "b"];
+      const subIndicatorList = ["a", "b", "c"];
 
       guessedGame =
         currentGame.number +
