@@ -25,18 +25,9 @@ const auth = new JWT({
   ],
 });
 
-const doc = new GoogleSpreadsheet(
-  SHEET_PRIVATE_ID,
-  auth
-);
-const moddoc = new GoogleSpreadsheet(
-  MOD_SHEET_PRIVATE_ID,
-  auth
-);
-const globaldoc = new GoogleSpreadsheet(
-  GLOBAL_SHEET_PRIVATE_ID,
-  auth
-);
+const doc = new GoogleSpreadsheet(SHEET_PRIVATE_ID, auth);
+const moddoc = new GoogleSpreadsheet(MOD_SHEET_PRIVATE_ID, auth);
+const globaldoc = new GoogleSpreadsheet(GLOBAL_SHEET_PRIVATE_ID, auth);
 
 let updateTime = new Date(new Date().getTime());
 
@@ -333,7 +324,7 @@ async function getBestGuess(game) {
   for (let i = 2; i < 2000; i++) {
     if (sheet.getCellByA1(`A${i}`).value === null) break;
     if (
-      (parseFloat(sheet.getCellByA1(`D${i}`).value) === game) &&
+      parseFloat(sheet.getCellByA1(`D${i}`).value) === game &&
       sheet.getCellByA1(`F${i}`).value === 1
     ) {
       guesserList.push(sheet.getCellByA1(`B${i}`).value);
@@ -389,7 +380,7 @@ async function getSchedule() {
     "B+": "Bullet +",
     C: "Custom",
   };
-  
+
   //const gameNumber = await getGameNumber();
 
   const schedule = dayNames.map((name, idx) => {
@@ -402,6 +393,15 @@ async function getSchedule() {
       number: idx + 1,
       date,
       games: _.range(0, dayGames[idx]).map((row) => {
+        console.log(
+          `E${
+            dayGames.slice(0, idx).reduce((a, b) => a + b, 0) +
+            dayTriples.slice(0, idx).reduce((a, b) => a + b, 0) * 2 +
+            row +
+            skips +
+            4
+          }`,
+        );
         cellTime =
           sheet.getCellByA1(
             `E${
@@ -435,13 +435,8 @@ async function getSchedule() {
             4
           }`,
         ).value;
-        if (
-          [
-            "Bullet",
-            "Bullet +",
-          ].includes(gameType)
-        ) {
-          skips = skips + 1;
+        if (["Bullet", "Bullet +"].includes(gameType)) {
+          skips = skips + 2;
           dayTriples[idx] = dayTriples[idx] + 1;
         }
         if (row === dayGames[idx] - 1) {
@@ -492,10 +487,7 @@ async function getGames() {
       const rawNumber = String(sheet.getCellByA1(`C${row + 4}`).value);
       const number = parseInt(rawNumber.replace(/[^\d]/g, ""));
       let subGame;
-      if (
-        mode === "Bullet" ||
-        mode === "Bullet +"
-      ) {
+      if (mode === "Bullet" || mode === "Bullet +") {
         subGame = rawNumber.replace(/\d/g, "");
       }
 
