@@ -99,7 +99,7 @@ async function execute(interaction, user) {
     (a, b) => b.darkHorse - a.darkHorse || b.personalScore - a.personalScore,
   );
 
-  const ranks = rank(players, "winrate", "personalScore");
+  const ranks = rank(players, "darkHorse", "personalScore");
 
   const embed = new EmbedBuilder()
     .setTitle("Dark Horse Running")
