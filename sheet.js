@@ -271,7 +271,7 @@ async function getGuessLeaderboard() {
 
 async function getFantasyLeaderboard() {
   const sheet = doc.sheetsByTitle["Fantasy"];
-  const leaderboard = _.range(60, 109, 1).map((row) => ({
+  const leaderboard = _.range(59, 109, 1).map((row) => ({
     mod: "",
     team: sheet.getCellByA1(`E${row}`).value,
     name: sheet.getCellByA1(`F${row}`).value,
